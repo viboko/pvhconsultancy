@@ -27,3 +27,8 @@ reason = "Dev-only transitive dependency of markdownlint-cli (math syntax only, 
 id = "GHSA-g3hv-75wg-m249" # minimatch, via eslint, markdownlint-cli and pa11y-ci -> globby -> glob
 ignoreUntil = 2027-01-05
 reason = "Dev-only transitive dependency of the linters and pa11y-ci, matching only this repo's own globs; fix is in minimatch 11, outside their ^3 and ^10 ranges"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g" # glob 7, via pa11y-ci -> globby and @lhci/cli -> chrome-launcher -> rimraf
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci and Lighthouse CI (ignore patterns bypassed only when the root path contains braces); fix is in glob 14, outside globby's and rimraf's ^7 range"
