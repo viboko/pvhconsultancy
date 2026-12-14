@@ -24,11 +24,21 @@ ignoreUntil = 2027-01-05
 reason = "Dev-only transitive dependency of markdownlint-cli (math syntax only, KaTeX never renders); fix is in katex 0.18, outside micromark-extension-math's ^0.16 range"
 
 [[IgnoredVulns]]
-id = "GHSA-g3hv-75wg-m249" # minimatch, via eslint, markdownlint-cli and pa11y-ci -> globby -> glob
-ignoreUntil = 2027-01-05
-reason = "Dev-only transitive dependency of the linters and pa11y-ci, matching only this repo's own globs; fix is in minimatch 11, outside their ^3 and ^10 ranges"
-
-[[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g" # glob 7, via pa11y-ci -> globby and @lhci/cli -> chrome-launcher -> rimraf
 ignoreUntil = 2027-01-05
 reason = "Dev-only transitive dependency of pa11y-ci and Lighthouse CI (ignore patterns bypassed only when the root path contains braces); fix is in glob 14, outside globby's and rimraf's ^7 range"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942" # css-what, via pa11y-ci -> cheerio -> cheerio-select / css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci (deeply nested selector parse stack overflow; only parses this repo's own selectors); fix is in css-what 8.1, outside cheerio-select's and css-select 5's ^6 range"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4" # css-what, via pa11y-ci -> cheerio -> cheerio-select / css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci (raw CSS delimiters re-emitted in selectors; only parses this repo's own selectors); fix is in css-what 8.1, outside cheerio-select's and css-select 5's ^6 range"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff" # css-what, via pa11y-ci -> cheerio -> cheerio-select / css-select
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci (deeply nested selector serialization stack overflow; only parses this repo's own selectors); fix is in css-what 8.1, outside cheerio-select's and css-select 5's ^6 range"
